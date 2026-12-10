@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-155801-8F1E-oeis-a390088-prime-digit-base-existence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A natural number $n$ has a base-$b$ representation using only prime digits for some integer base $b>1$ if and only if $n\\notin\\{0,1,4,6,9\\}$.",
+          "title": "Huber’s conjecture on prime-digit representations in integer bases",
+          "value": "The prime case follows from the one-digit representation in base $p+1$ for a prime $p$. The conjecture completes the classification by deciding existence for composite numbers, zero and one."
+        },
+        "zh": {
+          "statement": "自然数 $n$ 在某个整数底数 $b>1$ 下的标准进制表示中，每一位数字都是素数，当且仅当 $n\\notin\\{0,1,4,6,9\\}$。",
+          "title": "胡贝尔关于进制表示中所有数位均为素数的猜想",
+          "value": "素数 $p$ 在底数 $p+1$ 下本身就是一个数位。猜想进一步判定了合数、零和一能否用全为素数的数位表示。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Felix Huber"
+        ],
+        "locator": "COMMENTS, second paragraph, the zero-set conjecture. The entry heading defines the sequence and OFFSET starts it at zero.",
+        "path": "README.md",
+        "prior_credit": "Felix Huber proposed the classification in OEIS A390088 on 29 October 2025. The cited fixed Trureturing declaration proves the full prime-digit base classification.",
+        "revision": "ce0e54aedf7355fcefeecab1243dc86367f54c4a",
+        "sha256": "829ee663f345aa53bfe94f319bb3c593fcd6a5ccb6c3e40040740c54f3018114"
+      },
+      "state": "preparing",
+      "target_digest": "d5f9b389cc4061639e5f58b9e9cecda7d31bda31c74fba877755fec80b53f483"
+    }
+  }
 }
