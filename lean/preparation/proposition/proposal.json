@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A natural number $n$ has a base-$b$ representation using only prime digits for some integer base $b>1$ if and only if $n\\notin\\{0,1,4,6,9\\}$.",
+      "id": "zero-set-classification",
+      "lean_fragment": "∀ n : ℕ,\n    (n ≠ 0 ∧ ∃ b : ℕ, 1 < b ∧ ∀ d ∈ Nat.digits b n, Nat.Prime d) ↔\n      n ≠ 0 ∧ n ≠ 1 ∧ n ≠ 4 ∧ n ≠ 6 ∧ n ≠ 9",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The natural numbers include $0$. Use the usual positional representation without leading zeros, with $0$ represented by the single digit $0$.",
+      "id": "positional-representation",
+      "lean_fragment": "n ≠ 0 ∧ ∃ b : ℕ, 1 < b ∧ ∀ d ∈ Nat.digits b n, Nat.Prime d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ce0e54aedf7355fcefeecab1243dc86367f54c4a",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the entire zero-set classification as an equivalence for all natural numbers, with standard base representations and an explicit treatment of zero. The fixed Trureturing theorem a390088 gives a proof of that same equivalence.",
+      "credit": "Felix Huber is credited with the conjecture in OEIS A390088, dated 29 October 2025. Trureturing supplies the later complete formal proof in the cited fixed declaration.",
+      "motivation": "OEIS A390088 records the least base in which every digit of a natural number is prime, assigning zero when such a base is absent. Huber’s conjecture identifies every index at which this sentinel value occurs.",
+      "statement": "A natural number $n$ has a base-$b$ representation using only prime digits for some integer base $b>1$ if and only if $n\\notin\\{0,1,4,6,9\\}$.",
+      "title": "Huber’s conjecture on prime-digit representations in integer bases"
+    },
+    "zh": {
+      "contribution": "冻结命题对所有自然数给出素数数位进制存在性的完整双向分类，并显式处理零的标准数位表示。Trureturing 的固定定理 a390088 已给出同一命题的证明。",
+      "credit": "原猜想归于署期 2025 年 10 月 29 日的 OEIS A390088 条目作者 Felix Huber。后续完整形式化证明引用 Trureturing 的固定版本声明。",
+      "motivation": "OEIS A390088 记录使自然数的每个数位都是素数的最小整数底数，无此底数时取值为零。胡贝尔的猜想要求确定该数列的全部零值下标。",
+      "statement": "自然数 $n$ 在某个整数底数 $b>1$ 下的标准进制表示中，每一位数字都是素数，当且仅当 $n\\notin\\{0,1,4,6,9\\}$。",
+      "title": "胡贝尔关于进制表示中所有数位均为素数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-155801-8F1E-oeis-a390088-prime-digit-base-existence",
+  "review_scope": {
+    "boundary_cases": "The source standard representation of zero is the single nonprime digit zero. Lean Nat.digits yields an empty list at zero, so the explicit nonzero conjunct prevents vacuous truth. Bases zero and one are excluded by 1 < b, and the five exceptional natural numbers are individually named.",
+    "correspondence": {
+      "conclusion": "Existence of at least one eligible base is equivalent to n being distinct from every one of the five listed exception values. This is logically equivalent to the source zero-set conjecture.",
+      "correspondence": "Taking the complement of the zero set translates the sequence sentinel convention into base existence. Positional digit order does not affect the universal primality condition, and the nonzero guard restores the standard representation of zero.",
+      "definitions": "The eligibility predicate uses the standard finite positional digits of a natural number in an integer base greater than one. Nat.digits encodes those digits for positive inputs, and Nat.Prime is tested on every member. The explicit nonzero conjunct accounts for the singleton zero representation in the manuscript.",
+      "hypotheses": "The only unrestricted variable is a natural number n, including zero. Each candidate base is a natural number b with 1 < b, which represents exactly the eligible integer bases in the source.",
+      "reviewer": "site-review-SFROPwCYYNmwWFuj7Pz7N79QTrYXAxWbPjGbLPnC9PQ",
+      "scope": "The classification is over every index in the sequence, without a finite cutoff. The entry heading supplies the least-base definition and its sentinel convention, while the conjecture asks for the zero set. The first COMMENTS paragraph already establishes the prime case.",
+      "source_statement": "OEIS A390088 COMMENTS paragraph 2 states that exactly 0, 1, 4, 6 and 9 have sequence value zero. The heading defines zero as the sentinel for absence of any eligible integer base."
+    },
+    "dependencies": "The target imports Mathlib and uses its natural number, primality and positional digit definitions. The fixed external theorem is used only in the separate solution; its HasPrimeDigitBase definition unfolds to the frozen left-hand predicate.",
+    "domains": "The sequence OFFSET begins at zero. Both n and b are Lean natural numbers, and 1 < b enforces the source integer base restriction. Each digit is a natural number to which Nat.Prime applies.",
+    "nonvacuity": "The source already identifies a valid base p+1 for every prime p. Its table and examples include positive values, including a(11)=4. The classification gives an actual existence condition and includes the boundary index zero.",
+    "preparer": "site-publication-ce0e54aedf7355fcefeecab1243dc86367f54c4a",
+    "reviewer": "site-review-SFROPwCYYNmwWFuj7Pz7N79QTrYXAxWbPjGbLPnC9PQ",
+    "source_sha256": "829ee663f345aa53bfe94f319bb3c593fcd6a5ccb6c3e40040740c54f3018114",
+    "target_digest": "d5f9b389cc4061639e5f58b9e9cecda7d31bda31c74fba877755fec80b53f483"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Felix Huber"
+    ],
+    "locator": "COMMENTS, second paragraph, the zero-set conjecture. The entry heading defines the sequence and OFFSET starts it at zero.",
+    "path": "README.md",
+    "prior_credit": "Felix Huber proposed the classification in OEIS A390088 on 29 October 2025. The cited fixed Trureturing declaration proves the full prime-digit base classification.",
+    "revision": "ce0e54aedf7355fcefeecab1243dc86367f54c4a",
+    "sha256": "829ee663f345aa53bfe94f319bb3c593fcd6a5ccb6c3e40040740c54f3018114"
+  },
+  "source_digest": "829ee663f345aa53bfe94f319bb3c593fcd6a5ccb6c3e40040740c54f3018114",
+  "sources": {
+    "README.md": {
+      "sha256": "829ee663f345aa53bfe94f319bb3c593fcd6a5ccb6c3e40040740c54f3018114"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (n ≠ 0 ∧ ∃ b : ℕ, 1 < b ∧ ∀ d ∈ Nat.digits b n, Nat.Prime d) ↔\n      n ≠ 0 ∧ n ≠ 1 ∧ n ≠ 4 ∧ n ≠ 6 ∧ n ≠ 9\n",
+    "state": "preparing",
+    "target_digest": "d5f9b389cc4061639e5f58b9e9cecda7d31bda31c74fba877755fec80b53f483"
+  },
+  "target_id": "proposition"
+}
