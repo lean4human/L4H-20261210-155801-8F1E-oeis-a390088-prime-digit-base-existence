@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The conjunction n ≠ 0 on the existence side prevents the empty digit list for zero from witnessing eligibility. The right-hand conjunction includes zero as well as the other four specific exceptions.",
+      "clause": "zero-set-classification",
+      "conclusion": "The equivalence asserts existence exactly when n differs from zero, one, four, six and nine. Complementing both sides recovers the source assertion that exactly these values have a(n) equal to zero.",
+      "definitions": "The source defines a(n) as the least eligible integer base or zero in the absence of a base. Existence is equivalent to a(n) being nonzero because every admissible base is greater than one.",
+      "dependencies": "Mathlib supplies Nat.digits and Nat.Prime for the target. The fixed Trureturing theorem a390088 has the identical quantified equivalence after unfolding HasPrimeDigitBase at its definition.",
+      "hypotheses": "The source restricts b to integer bases greater than one. The Lean predicate uses 1 < b with b natural, covering exactly those bases and requiring no extra assumption on n.",
+      "nonvacuity": "For a prime p the source directly gives the eligible base p+1. In particular the sequence contains a(2)=3, while its zero entries include the index zero, so both sides have meaningful instances.",
+      "quantifiers": "Universal quantification over all natural indices is expressed by ∀ n : ℕ. The eligible-base witness uses ∃ b : ℕ, and every member of its digit list is required to be prime.",
+      "scope_and_credit": "This clause covers the entire conjecture in COMMENTS paragraph 2, regardless of how the least eligible base is calculated. Felix Huber is the proposer in the 2025 entry, and the complete external solution is credited to Trureturing through the saved prior-solution reference.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to zero, the ordinary single digit zero is nonprime, so eligibility fails. Lean uses an empty list at zero and the guard makes eligibility false there. The condition 1 < b excludes degenerate bases.",
+      "clause": "positional-representation",
+      "conclusion": "The guard n ≠ 0 and the primality test jointly express the manuscript’s ordinary all-prime digit condition for every natural index, including its special representation of zero.",
+      "definitions": "For a positive natural number and base at least two, Nat.digits gives the finite positional digits in least-significant-first order. Reversing their order preserves whether each digit is prime. The manuscript represents zero by the single digit zero, handled by the explicit guard.",
+      "dependencies": "Mathlib’s Nat.digits representation and Nat.Prime predicate are the only digit-specific definitions in the target. The cited upstream definition explicitly documents the empty-list treatment of zero and uses precisely the same guard.",
+      "hypotheses": "The manuscript uses the usual representation without leading zeros. Nat.digits supplies the ordinary positional expansion for positive n, and the explicit base inequality places it in its intended mathematical domain.",
+      "nonvacuity": "The standard representation exists for each positive natural number in every eligible base. For example the source gives the digits two and three for eleven in base four, so the primality condition can be satisfied.",
+      "quantifiers": "The ambient universal domain includes zero, even though standard all-prime digit eligibility fails there. Every digit of each existentially chosen allowed base is checked by the bounded universal quantifier.",
+      "scope_and_credit": "The convention supplies the meaning of the source sequence with OFFSET zero and is preserved in both published languages. The frozen target applies this convention uniformly, and the fixed Trureturing definition uses the same one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f21eb96ed672600f1bc073007c0326b18dbcfb1e3147ae83d4de87b38379f06a",
+  "repository": "lean4human/L4H-20261210-155801-8F1E-oeis-a390088-prime-digit-base-existence",
+  "reviewer_operation": "site-review-SFROPwCYYNmwWFuj7Pz7N79QTrYXAxWbPjGbLPnC9PQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete archived OEIS A390088 entry, especially its heading at HTML line 131, OFFSET at line 184, both COMMENTS paragraphs at lines 200 and 202, and AUTHOR at line 374. The heading supplies the zero sentinel and the existence convention. The second paragraph asks precisely for the complete zero set, so its complement is the full existence classification in the frozen README and Target. The first paragraph proves the prime case by giving a base, the examples and programs provide computations, and the cross-references name other sequences. There is one conjecture in this entry. Both the zero convention and all five exceptions are preserved in the frozen claim.",
+  "source_digest": "829ee663f345aa53bfe94f319bb3c593fcd6a5ccb6c3e40040740c54f3018114",
+  "target_id": "proposition"
+}
