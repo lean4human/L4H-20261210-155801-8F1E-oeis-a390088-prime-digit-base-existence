@@ -1,3 +1,19 @@
+# Huber’s conjecture on prime-digit representations in integer bases
+
+## Original statement
+
+A natural number $n$ has a base-$b$ representation using only prime digits for some integer base $b>1$ if and only if $n\notin\{0,1,4,6,9\}$.
+
+## Source or original work
+
+Felix Huber, The On-Line Encyclopedia of Integer Sequences, A390088 (29 October 2025), second paragraph of COMMENTS.
+
+## Definitions and assumptions
+
+The natural numbers include $0$. Use the usual positional representation without leading zeros, with $0$ represented by the single digit $0$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
